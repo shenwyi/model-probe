@@ -45,6 +45,8 @@ docker run --rm --publish 4173:4173 model-probe
 
 The container listens on `0.0.0.0:4173` and disables local CC Switch import by default. Pass configuration as environment variables when needed. Do not expose a LAN deployment without understanding the endpoint and browser security implications.
 
+For Sakura FRP exposure, use the hardened Compose deployment in [`docs/DOCKER_DEPLOYMENT.en.md`](docs/DOCKER_DEPLOYMENT.en.md). It binds the host port to `127.0.0.1:4173` so the tunnel is the only intended public path.
+
 ## Configuration
 
 Copy `.env.example` to `.env` for local customization. API keys are entered in the UI, kept in page memory, and never posted to the ModelProbe server. See the [Chinese README](README.md) for the complete configuration table and the [security policy](SECURITY.md) for the reporting process.

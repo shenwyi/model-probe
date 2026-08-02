@@ -1,0 +1,29 @@
+services:
+  model-probe:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: model-probe:local
+    container_name: model-probe
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 1.0
+    ports:
+      - "127.0.0.1:${MODEL_PROBE_PORT:-4173}:4173"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4173
+      ENABLE_LOCAL_CC_SWITCH: "0"
+      ALLOW_LAN_CC_SWITCH: "0"
+      ALLOW_PRIVATE_ENDPOINTS: "0"
+      ALLOW_HTTP_ENDPOINTS: "0"

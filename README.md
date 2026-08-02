@@ -49,6 +49,8 @@ docker run --rm --publish 4173:4173 model-probe
 
 容器监听 `0.0.0.0:4173`，默认关闭本地 CC Switch 导入。需要时可通过环境变量配置；在局域网或公网暴露服务前，请先理解上游接口、浏览器 CORS 和本地凭据的安全边界。
 
+需要通过樱花 FRP 做公网访问时，推荐使用 [`docs/DOCKER_DEPLOYMENT.md`](docs/DOCKER_DEPLOYMENT.md) 中的安全 Compose 部署。它只把宿主机的 `127.0.0.1:4173` 交给隧道转发，不直接暴露 Docker 端口。
+
 ## 配置项
 
 如需修改默认值，可以复制 `.env.example` 为 `.env`。常用配置如下：

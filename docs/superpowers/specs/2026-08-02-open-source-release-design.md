@@ -21,6 +21,8 @@ Publish ModelProbe as a public GitHub repository that a new contributor can unde
 4. Add GitHub issue/PR templates and Dependabot configuration.
 5. Add repository text-formatting metadata and verify the resulting release files.
 
+Portable deployment is documented separately in `docs/superpowers/specs/2026-08-02-portable-docker-deployment-design.md` and is intentionally isolated from the public source-release scope.
+
 ## Validation
 
 After all file changes are complete, run type checking, Vitest, Playwright against the production server, production build, and Docker build when Docker is available. Review tracked files and scan for secrets before the first commit. Then create the public GitHub repository, push `main`, and verify the remote repository metadata.
